@@ -41,8 +41,15 @@ alt - e : yabai -m window --toggle split
 alt - r : yabai -m window --toggle split
 
 # close window
-alt - x : yabai -m window --close || skhd -k "cmd - w"
-alt - escape : yabai -m window --close || skhd -k "cmd - w"
+# Slack hides its window on close and leaves an empty tile, hiding the app is handled by yabai
+alt - x [
+    "slack" : skhd -k "cmd - h"
+    *       : yabai -m window --close || skhd -k "cmd - w"
+]
+alt - escape [
+    "slack" : skhd -k "cmd - h"
+    *       : yabai -m window --close || skhd -k "cmd - w"
+]
 
 # minimize window
 # alt - m : yabai -m window --minimize

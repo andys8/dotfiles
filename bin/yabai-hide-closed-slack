@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+
+# Slack hides its window on close instead of destroying it and yabai gets no
+# event, so the window keeps an empty tile. Hide the app instead, which yabai
+# handles natively. Remove once yabai untiles ordered-out windows:
+# https://github.com/asmvik/yabai/issues/2828#issuecomment-5861274319
+
+# A Slack window that holds a tile but is not shown, on a visible space.
+# Windows on other spaces also report is-visible false, so check the space too.
+empty_tile() {
+    spaces=$(yabai -m query --windows app,space,is-visible,is-hidden,is-minimized,is-floating 2>/dev/null | jq -c '[.[]
+        | select(.app == "Slack" and ((."is-visible" or ."is-hidden" or ."is-minimized" or ."is-floating") | not))
+        | .space]')
+    [ "$spaces" != "[]" ] &&
+        yabai -m query --spaces index,is-visible 2>/dev/null |
+        jq -e --argjson s "$spaces" 'any(.[]; ."is-visible" and (.index | IN($s[])))' >/dev/null
+}
+
+# Require two polls in a row, a reopening window is briefly not visible
+hits=0
+while sleep 0.5; do
+    if empty_tile; then
+        hits=$((hits + 1))
+        [ "$hits" -ge 2 ] && osascript -e 'tell application "System Events" to set visible of application process "Slack" to false'
+    else
+        hits=0
+    fi
+done
