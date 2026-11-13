@@ -9,7 +9,6 @@ assertCommands=(
     lock            # bin/lock file is on the path
     prettier        # js/css/markdown formatter
     qrcode-terminal # show qr codes
-    sgpt            # TheR1D/shell_gpt
     trans           # translate-shell
     tsc             # typescript compiler
 )
@@ -59,7 +58,7 @@ for i in "${assertCommands[@]}"; do commandExists "$i"; done
 for i in "${commandsOptional[@]}"; do warnIfCommandMissing "$i"; done
 
 # Check gh extensions
-gh extension list 2>/dev/null | grep -q markdown-preview || warn "gh extension 'markdown-preview' missing (gh extension install yusukebe/gh-markdown-preview)"
+gh extension list 2>/dev/null | grep markdown-preview >/dev/null || warn "gh extension 'markdown-preview' missing (gh extension install yusukebe/gh-markdown-preview)"
 
 # Result
 [[ $warnings != 0 ]] && echo "$(tput setaf 3)Post-Conditions have $warnings warning(s)$(tput sgr 0)"
