@@ -93,7 +93,7 @@ ln -sf ~/dotfiles/ghostty.config ~/.config/ghostty/config
 
 # cmux
 mkdir -p ~/.config/cmux
-ln -sf ~/dotfiles/cmux.json ~/.config/cmux/cmux.json
+ln -sf ~/dotfiles/cmux.jsonc ~/.config/cmux/cmux.json
 
 # Yabai
 ln -sf ~/dotfiles/yabai/yabairc ~/.yabairc
