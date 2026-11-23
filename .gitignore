@@ -2,3 +2,4 @@
 xmonad/stack.yaml.lock
 xmonad/xmonad-andys8.cabal
 dist-newstyle/
+*.cmux-write.lock
