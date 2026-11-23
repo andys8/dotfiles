@@ -39,7 +39,16 @@
   "shortcuts": {
     "bindings": {
       "newCloudWorkspace": "",
-      "newCloudMachine": ""
+      "newCloudMachine": "",
+      "focusLeft": "cmd+ctrl+h",
+      "focusDown": "cmd+ctrl+j",
+      "focusUp": "cmd+ctrl+k",
+      "focusRight": "cmd+ctrl+l",
+      "moveSurfaceToPaneLeft": "cmd+shift+ctrl+h",
+      "moveSurfaceToPaneDown": "cmd+shift+ctrl+j",
+      "moveSurfaceToPaneUp": "cmd+shift+ctrl+k",
+      "moveSurfaceToPaneRight": "cmd+shift+ctrl+l",
+      "closeTab": "ctrl+q"
     }
   },
   "computerUse": {
