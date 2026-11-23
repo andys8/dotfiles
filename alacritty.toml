@@ -641,6 +641,10 @@ hide_when_typing = true
 action = "PasteSelection"
 mouse = "Middle"
 
+[[mouse.bindings]]
+action = "Quit"
+mouse = "Forward"
+
 [scrolling]
 history = 10000
 multiplier = 3
