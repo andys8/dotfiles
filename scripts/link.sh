@@ -87,9 +87,13 @@ ln -sf ~/dotfiles/lsd.yaml ~/.config/lsd/config.yaml
 mkdir -p ~/.config/worktrunk
 ln -sf ~/dotfiles/wt.toml ~/.config/worktrunk/config.toml
 
-# Herdr
-mkdir -p ~/.config/herdr
-ln -sf ~/dotfiles/herdr.toml ~/.config/herdr/config.toml
+# Ghostty (also read by cmux)
+mkdir -p ~/.config/ghostty
+ln -sf ~/dotfiles/ghostty.config ~/.config/ghostty/config
+
+# cmux
+mkdir -p ~/.config/cmux
+ln -sf ~/dotfiles/cmux.json ~/.config/cmux/cmux.json
 
 # Yabai
 ln -sf ~/dotfiles/yabai/yabairc ~/.yabairc
