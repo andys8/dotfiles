@@ -25,6 +25,10 @@
     diff-so-fancy = diff
     diff1 = diff
     diff2 = diff
+    dn = diff --name-only
+    dnu = diff --name-only --diff-filter=U
+    edit-modified = !git diff --name-only --diff-filter=U | xargs -o vim
+    edit-staged = !git diff --name-only --staged | xargs -o vim
     f = fetch
     fe = fetch
     l = log --graph --date=short
@@ -51,6 +55,7 @@
     sw = switch
     tpush = push
     track = !git branch --set-upstream-to=origin/`git symbolic-ref --short HEAD`
+    unlock = "!git-unlock"
 [push]
     autoSetupRemote = true
     default = current
@@ -129,6 +134,10 @@
     path = ~/.gitconfig.machine
 [advice]
     skippedCherryPicks = false
+[gc]
+    autoPackLimit = 10
+[fetch]
+    parallel = 4
 [init]
 	defaultBranch = main
 [credential "https://github.com"]

@@ -6,3 +6,11 @@ node_modules/
 .aider*
 
 **/.claude/settings.local.json
+**/.claude/.cc-writes/
+.mcp.json
+.playwright-cli/
+.ralph-tui/
+prd.json
+.beads/
+tasks/prd-*.md
+.superset/
