@@ -70,6 +70,12 @@ let g:airline#extensions#branch#vcs_checks = []
 vnoremap <C-x> :!pbcopy<CR>
 vnoremap <C-c> :w !pbcopy<CR><CR>
 
+" Vscode
+command! Vscode execute 'silent! !code ' . shellescape(FindRootDirectory()) . ' ' . shellescape(expand('%:p')) | redraw!
+
+" Cursor
+command! Cursor execute 'silent! !cursor ' . shellescape(FindRootDirectory()) . ' ' . shellescape(expand('%:p')) | redraw!
+
 " Tab is the same as <C-i> and should jump forward
 nunmap <Tab>
 
@@ -112,6 +118,9 @@ command UUID :r !uuidgen
 command CopyFileName :let @+ = expand("%:p")
 nnoremap <C-c> :CopyFileName<CR>
 
+" Make executable
+command! MakeExecutable !chmod +x %
+
 
 " Zoxide / Autojump
 command -nargs=1 J Z <args>
@@ -145,20 +154,10 @@ vmap gx <Plug>(openbrowser-smart-search)
 " Expand snippets
 let g:UltiSnipsExpandTrigger='<Nop>'
 
-" Multiple cursors
-let g:multi_cursor_exit_from_visual_mode = 1
-let g:multi_cursor_exit_from_insert_mode = 1
-let g:multi_cursor_start_word_key = '<C-n>'
-let g:multi_cursor_select_all_word_key = '<leader><C-n>'
-
-" Multiple cursor fix for delimitmate issue with '"' char
-function! Multiple_cursors_before()
-    exe 'DelimitMateOff'
-endfunction
-
-function! Multiple_cursors_after()
-    exe 'DelimitMateOn'
-endfunction
+" Visual multi
+let g:VM_maps = {}
+let g:VM_maps["Select All"] = '<leader><C-n>'
+let g:VM_maps["Visual All"] = '<leader><C-n>'
 
 " Ctags
 set tags+=tags;tags.vendors;,tags;
@@ -189,10 +188,11 @@ noremap! <C-BS> <C-w>
 noremap! <C-h> <C-w>
 
 " Startify
-let g:startify_files_number = 10
+let g:startify_files_number = 20
 let g:startify_change_to_dir = 0
 let startify_custom_header = split(system('toilet -f pagga " VIM"'), '\n')
 let g:startify_enable_special = 0
+let g:startify_relative_path = 1
 autocmd User Startified nmap <buffer> e <leader>e
 
 let g:startify_lists = [
@@ -430,6 +430,7 @@ autocmd FileType gitcommit set colorcolumn+=73
 " Copilot
 let g:copilot_no_tab_map = v:true
 imap <silent><script><expr> <C-j> copilot#Accept("\<CR>")
+imap <silent><script><expr> <C-f> copilot#Accept("\<CR>")
 imap <C-k> <Plug>(copilot-next)
 
 " MDX
