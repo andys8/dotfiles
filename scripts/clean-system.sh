@@ -49,10 +49,16 @@ if [ -x "$(command -v "ghcup")" ]; then
     ghcup gc --ghc-old --hls-no-ghc --cache --tmpdirs
 fi
 
-# GHCup
-if [ -x "$(command -v "yarn")" ]; then
-    echo ">> Cleaning yarn cache"
-    yarn cache clean
+# pnpm
+if [ -x "$(command -v "pnpm")" ]; then
+    echo ">> Cleaning pnpm"
+    pnpm store prune
+fi
+
+# npm
+if [ -x "$(command -v "npm")" ]; then
+    echo ">> Cleaning npm"
+    npm cache clean --force
 fi
 
 # Vim CoC
@@ -61,7 +67,7 @@ echo ">> Cleaning CoC extensions"
 
 # Kondo cleans project cache folders
 echo ">> Cleaning project caches with kondo"
-kondo --all ~
+kondo --all --older=7d ~
 
 # Symlinks
 echo ">> Cleaning symlinks"
