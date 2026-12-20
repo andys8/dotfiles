@@ -34,7 +34,6 @@ commandsOptional=(
     java         # java runtime
     json-tui     # TUI to visualize json input
     lxappearance # configure themes
-    pulseaudio   # better audio
     trash-put    # trash-cli
     uuidgen      # generate uuid
     vimdiff      # git diffs in vim
