@@ -54,6 +54,12 @@ bind --user --mode visual --sets-mode insert s kill-selection end-selection repa
 # Keybinding: Ctrl-Backspace
 bind --user --mode insert \cH backward-kill-path-component
 
+# Bind CTRL+j to complete suggestions
+bind --user --mode insert \cj accept-autosuggestion
+
+# Shell
+set -gx SHELL (command -s fish)
+
 # Cursor speed
 xset r rate 200 80 2> /dev/null &
 
@@ -80,6 +86,12 @@ abbr -a -- agu 'sudo apt update && sudo apt upgrade'
 abbr -a -- benchmark hyperfine
 abbr -a -- calc wcalc
 abbr -a -- cheat cht.sh
+abbr -a -- cl claude
+abbr -a -- clf "claude --model=fable"
+abbr -a -- clh "claude --model=haiku"
+abbr -a -- cls "claude --model=sonnet"
+abbr -a -- clo "claude --model=opus"
+abbr -a -- clop "claude --model=opusplan"
 abbr -a -- colorpicker gcolor3
 abbr -a -- copy-screenshot 'cp (ls -t ~/Pictures/screenshots/screenshot-* | head -n1) .'
 abbr -a -- dco docker-compose
@@ -101,7 +113,10 @@ abbr -a -- gcp 'git cherry-pick'
 abbr -a -- gd 'git diff'
 abbr -a -- gdd 'git diff-default'
 abbr -a -- gds 'git diff --staged'
-abbr -a -- gf 'git fetch --all'
+abbr -a -- gdn 'git dn'
+abbr -a -- gdnu 'git dnu'
+abbr -a -- gf 'git fetch'
+abbr -a -- gfa 'git fetch --all'
 abbr -a -- gi git
 abbr -a -- gitb 'git b'
 abbr -a -- gl 'git log'
@@ -115,18 +130,28 @@ abbr -a -- gr 'git remote'
 abbr -a -- gra 'git rebase --abort'
 abbr -a -- grc 'git rebase --continue'
 abbr -a -- grd 'git rebase-default'
+abbr -a -- gre 'git restore --source origin/main'
 abbr -a -- grm 'git rebase -i origin/master'
 abbr -a -- gru 'git rebase -i upstream/master'
 abbr -a -- gs 'git status'
 abbr -a -- gst 'git stash'
 abbr -a -- gti git
+abbr -a -- gw 'git worktree'
+abbr -a -- gwa 'git worktree add'
+abbr -a -- gwl 'git worktree list'
+abbr -a -- gwr 'git worktree remove'
 abbr -a -- imp image-preview
 abbr -a -- j z
 abbr -a -- lg lazygit
 abbr -a -- ll 'lsd -Al --date relative --group-dirs first'
 abbr -a -- lll 'lsd -Al --date relative --timesort --reverse'
 abbr -a -- ls lsd
+abbr -a -- markdown-preview 'gh markdown-preview'
+abbr -a -- markdownpreview 'gh markdown-preview'
 abbr -a -- mirror 'autorandr common'
+abbr -a -- mp 'gh markdown-preview'
+abbr -a -- mpl 'gh markdown-preview --light-mode'
+abbr -a --set-cursor=% -- nmp 'nohup gh markdown-preview % &'
 abbr -a -- ng 'nix-env -qaP | grep'
 abbr -a -- ns nix-search
 abbr -a -- ntop nethogs
@@ -136,7 +161,14 @@ abbr -a -- pacs 'pacman -Ss'
 abbr -a -- pacu 'sudo pacman -Syu'
 abbr -a -- r ranger
 abbr -a -- rgf 'rg --files | rg'
+abbr -a -- rgfh 'rg --files --hidden | rg'
+abbr -a -- rgfa 'rg --files --hidden --no-ignore | rg'
+abbr -a -- rgi 'rg -i'
+abbr -a -- rgih 'rg -i --hidden'
+abbr -a -- rgh 'rg --hidden'
+abbr -a -- rghi 'rg --hidden -i'
 abbr -a -- rm trash
+abbr -a -- ss 'stty sane'
 abbr -a -- stacktest stack-test
 abbr -a -- stb 'stack build --test --no-run-tests'
 abbr -a -- stbw 'stack build --test --no-run-tests --file-watch'
@@ -160,13 +192,22 @@ abbr -a -- vimg 'vim (git diff --name-only)'
 abbr -a -- vmi vim
 abbr -a -- weather 'curl https://wttr.in'
 abbr -a -- wttr 'curl https://wttr.in'
-abbr -a -- wts worktree-switch
-abbr -a -- wtf worktree-switch
+abbr -a -- wtf worktree-fzf
 abbr -a -- wtl 'wt list'
 abbr -a -- wtr 'wt remove'
+abbr -a -- wts 'wt switch'
+abbr -a -- wtm 'wt switch main'
 abbr -a -- wtc 'wt switch --create'
 abbr -a -- wtcc 'wt switch -x claude --create'
+abbr -a --set-cursor=% -- wtcco 'wt switch -x claude --create % -- --model=opus'
+abbr -a --set-cursor=% -- wtccop 'wt switch -x claude --create % -- --model=opusplan'
+abbr -a --set-cursor=% -- wtccs 'wt switch -x claude --create % -- --model=sonnet'
+abbr -a -- wtcr 'wt switch -x "claude /review this branch"'
 abbr -a -- wtsc 'wt step commit'
+abbr -a -- wtsca 'wt step commit --stage all'
+abbr -a -- wtsct 'wt step commit --stage tracked'
+abbr -a -- wtscn 'wt step commit --stage none'
+abbr -a -- xargs 'xargs -o'
 abbr -a -- yd 'yarn dev'
 abbr -a -- yi 'yarn install'
 abbr -a -- yt 'yarn test'

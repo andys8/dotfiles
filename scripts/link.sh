@@ -50,7 +50,7 @@ ln -sf ~/dotfiles/fish/fcd.fish ~/.config/fish/functions/fcd.fish
 ln -sf ~/dotfiles/fish/worktree.fish ~/.config/fish/functions/worktree.fish
 ln -sf ~/dotfiles/fish/jt.fish ~/.config/fish/functions/jt.fish
 ln -sf ~/dotfiles/fish/wt.fish ~/.config/fish/functions/wt.fish
-ln -sf ~/dotfiles/fish/worktree-switch.fish ~/.config/fish/functions/worktree-switch.fish
+ln -sf ~/dotfiles/fish/worktree-fzf.fish ~/.config/fish/functions/worktree-fzf.fish
 rm -rf ~/.config/omf
 ln -sf ~/dotfiles/omf ~/.config
 
